@@ -7,21 +7,21 @@ import (
 	"math"
 	"strconv"
 
-	"go-clob-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
 )
 
 // OrderbookHashPayload is the struct used for SHA1 hashing (matches server format)
 type OrderbookHashPayload struct {
-	Market         string             `json:"market"`
-	AssetID        string             `json:"asset_id"`
-	Timestamp      string             `json:"timestamp"`
-	Hash           string             `json:"hash"`
+	Market         string               `json:"market"`
+	AssetID        string               `json:"asset_id"`
+	Timestamp      string               `json:"timestamp"`
+	Hash           string               `json:"hash"`
 	Bids           []types.OrderSummary `json:"bids"`
 	Asks           []types.OrderSummary `json:"asks"`
-	MinOrderSize   string             `json:"min_order_size"`
-	TickSize       string             `json:"tick_size"`
-	NegRisk        bool               `json:"neg_risk"`
-	LastTradePrice string             `json:"last_trade_price"`
+	MinOrderSize   string               `json:"min_order_size"`
+	TickSize       string               `json:"tick_size"`
+	NegRisk        bool                 `json:"neg_risk"`
+	LastTradePrice string               `json:"last_trade_price"`
 }
 
 // GenerateOrderbookSummaryHash computes server-compatible SHA1 hash of orderbook (hash field set to "" while hashing)

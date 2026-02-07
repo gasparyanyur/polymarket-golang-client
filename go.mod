@@ -1,4 +1,4 @@
-module go-clob-client
+module github.com/gasparyanyur/polymarket-golang-client
 
 go 1.21
 

@@ -7,15 +7,15 @@ import (
 
 	"github.com/polymarket/go-order-utils/pkg/model"
 
-	"go-clob-client/client"
-	"go-clob-client/constants"
-	"go-clob-client/endpoints"
-	"go-clob-client/headers"
-	"go-clob-client/httputil"
-	"go-clob-client/orderbuilder"
-	"go-clob-client/signer"
-	"go-clob-client/types"
-	"go-clob-client/utils"
+	"github.com/gasparyanyur/polymarket-golang-client/client"
+	"github.com/gasparyanyur/polymarket-golang-client/constants"
+	"github.com/gasparyanyur/polymarket-golang-client/endpoints"
+	"github.com/gasparyanyur/polymarket-golang-client/headers"
+	"github.com/gasparyanyur/polymarket-golang-client/httputil"
+	"github.com/gasparyanyur/polymarket-golang-client/orderbuilder"
+	"github.com/gasparyanyur/polymarket-golang-client/signer"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/utils"
 )
 
 // OrderPayloadProvider provides order payload for RFQ accept/approve.
@@ -106,7 +106,9 @@ func (r *Client) CreateRfqRequest(userRequest *RfqUserRequest, options *types.Pa
 // CancelRfqRequest cancels an RFQ request (L2)
 func (r *Client) CancelRfqRequest(params *CancelRfqRequestParams) ([]byte, error) {
 	r.ensureL2Auth()
-	body := struct{ RequestID string `json:"requestId"` }{RequestID: params.RequestID}
+	body := struct {
+		RequestID string `json:"requestId"`
+	}{RequestID: params.RequestID}
 	ser, _ := json.Marshal(body)
 	h := r.getL2Headers("DELETE", endpoints.CancelRfqRequest, string(ser), body)
 	return httputil.Delete(r.buildURL(endpoints.CancelRfqRequest), h, nil, string(ser))
@@ -205,7 +207,9 @@ func (r *Client) GetRfqBestQuote(params *GetRfqBestQuoteParams) ([]byte, error) 
 // CancelRfqQuote cancels an RFQ quote (L2)
 func (r *Client) CancelRfqQuote(params *CancelRfqQuoteParams) ([]byte, error) {
 	r.ensureL2Auth()
-	body := struct{ QuoteID string `json:"quoteId"` }{QuoteID: params.QuoteID}
+	body := struct {
+		QuoteID string `json:"quoteId"`
+	}{QuoteID: params.QuoteID}
 	ser, _ := json.Marshal(body)
 	h := r.getL2Headers("DELETE", endpoints.CancelRfqQuote, string(ser), body)
 	return httputil.Delete(r.buildURL(endpoints.CancelRfqQuote), h, nil, string(ser))

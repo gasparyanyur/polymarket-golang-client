@@ -5,7 +5,7 @@ import (
 
 	"github.com/polymarket/go-order-utils/pkg/model"
 
-	"go-clob-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
 )
 
 // OrderPayload is the order object sent to the CLOB API (salt, maker, signer, etc.).

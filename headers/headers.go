@@ -5,17 +5,17 @@ import (
 	"strconv"
 	"time"
 
-	"go-clob-client/signer"
-	"go-clob-client/signing"
-	"go-clob-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/signer"
+	"github.com/gasparyanyur/polymarket-golang-client/signing"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
 )
 
 const (
-	PolyAddress   = "POLY_ADDRESS"
-	PolySignature = "POLY_SIGNATURE"
-	PolyTimestamp = "POLY_TIMESTAMP"
-	PolyNonce     = "POLY_NONCE"
-	PolyAPIKey    = "POLY_API_KEY"
+	PolyAddress    = "POLY_ADDRESS"
+	PolySignature  = "POLY_SIGNATURE"
+	PolyTimestamp  = "POLY_TIMESTAMP"
+	PolyNonce      = "POLY_NONCE"
+	PolyAPIKey     = "POLY_API_KEY"
 	PolyPassphrase = "POLY_PASSPHRASE"
 )
 

@@ -5,7 +5,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/crypto"
-	"go-clob-client/signer"
+	"github.com/gasparyanyur/polymarket-golang-client/signer"
 )
 
 const (

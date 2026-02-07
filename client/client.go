@@ -8,15 +8,15 @@ import (
 
 	"github.com/polymarket/go-order-utils/pkg/model"
 
-	"go-clob-client/config"
-	"go-clob-client/constants"
-	"go-clob-client/endpoints"
-	"go-clob-client/headers"
-	"go-clob-client/httputil"
-	"go-clob-client/orderbuilder"
-	"go-clob-client/signer"
-	"go-clob-client/types"
-	"go-clob-client/utils"
+	"github.com/gasparyanyur/polymarket-golang-client/config"
+	"github.com/gasparyanyur/polymarket-golang-client/constants"
+	"github.com/gasparyanyur/polymarket-golang-client/endpoints"
+	"github.com/gasparyanyur/polymarket-golang-client/headers"
+	"github.com/gasparyanyur/polymarket-golang-client/httputil"
+	"github.com/gasparyanyur/polymarket-golang-client/orderbuilder"
+	"github.com/gasparyanyur/polymarket-golang-client/signer"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/utils"
 )
 
 // ClobClient is the main CLOB API client (matches Python ClobClient)
@@ -235,7 +235,9 @@ func (c *ClobClient) GetReadonlyAPIKeys() ([]byte, error) {
 // DeleteReadonlyAPIKey (L2)
 func (c *ClobClient) DeleteReadonlyAPIKey(key string) ([]byte, error) {
 	c.assertLevel2Auth()
-	body := struct{ Key string `json:"key"` }{Key: key}
+	body := struct {
+		Key string `json:"key"`
+	}{Key: key}
 	ser, _ := json.Marshal(body)
 	args := &types.RequestArgs{Method: "DELETE", RequestPath: endpoints.DeleteReadonlyAPIKey, Body: body, SerializedBody: string(ser)}
 	h := headers.CreateLevel2Headers(c.Signer, c.Creds, args)
@@ -777,4 +779,3 @@ func (c *ClobClient) CalculateMarketPrice(tokenID, side string, amount float64, 
 	}
 	return c.Builder.CalculateSellMarketPrice(book.Bids, amount, orderType)
 }
-

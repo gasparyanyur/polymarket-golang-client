@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"strings"
 
-	"go-clob-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
 )
 
 const userAgent = "go_clob_client"

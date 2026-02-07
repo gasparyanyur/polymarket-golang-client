@@ -9,11 +9,11 @@ import (
 	"github.com/polymarket/go-order-utils/pkg/model"
 	ordutils "github.com/polymarket/go-order-utils/pkg/utils"
 
-	"go-clob-client/config"
-	"go-clob-client/constants"
-	"go-clob-client/signer"
-	"go-clob-client/types"
-	"go-clob-client/utils"
+	"github.com/gasparyanyur/polymarket-golang-client/config"
+	"github.com/gasparyanyur/polymarket-golang-client/constants"
+	"github.com/gasparyanyur/polymarket-golang-client/signer"
+	"github.com/gasparyanyur/polymarket-golang-client/types"
+	"github.com/gasparyanyur/polymarket-golang-client/utils"
 )
 
 // RoundingConfig maps tick size to price/size/amount decimal config (matches Python ROUNDING_CONFIG)
@@ -26,10 +26,10 @@ var RoundingConfig = map[types.TickSize]types.RoundConfig{
 
 // OrderBuilder builds and signs orders using go-order-utils
 type OrderBuilder struct {
-	Signer        *signer.Signer
-	SigType       int // model.EOA, model.POLY_PROXY, model.POLY_GNOSIS_SAFE
-	Funder        string
-	chainID       *big.Int
+	Signer          *signer.Signer
+	SigType         int // model.EOA, model.POLY_PROXY, model.POLY_GNOSIS_SAFE
+	Funder          string
+	chainID         *big.Int
 	exchangeBuilder *builder.ExchangeOrderBuilderImpl
 }
 
