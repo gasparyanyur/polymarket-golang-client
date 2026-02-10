@@ -462,6 +462,7 @@ func (c *ClobClient) PostOrder(order *model.SignedOrder, orderType types.OrderTy
 	c.assertLevel2Auth()
 	body := OrderToPayload(order, c.Creds.APIKey, orderType, postOnly)
 	ser, _ := json.Marshal(body)
+	fmt.Println("PostOrder request body:", string(ser))
 	argsReq := &types.RequestArgs{Method: "POST", RequestPath: endpoints.PostOrder, Body: body, SerializedBody: string(ser)}
 	h := headers.CreateLevel2Headers(c.Signer, c.Creds, argsReq)
 	return httputil.Post(c.Host+endpoints.PostOrder, h, nil, string(ser))
