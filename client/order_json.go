@@ -10,7 +10,7 @@ import (
 
 // OrderPayload is the order object sent to the CLOB API (salt, maker, signer, etc.).
 type OrderPayload struct {
-	Salt          string `json:"salt"`
+	Salt          int64  `json:"salt"`
 	Maker         string `json:"maker"`
 	Signer        string `json:"signer"`
 	Taker         string `json:"taker"`
@@ -41,7 +41,7 @@ func SignedOrderToPayload(so *model.SignedOrder) *OrderPayload {
 		side = "BUY"
 	}
 	return &OrderPayload{
-		Salt:          o.Salt.String(),
+		Salt:          o.Salt.Int64(),
 		Maker:         o.Maker.Hex(),
 		Signer:        o.Signer.Hex(),
 		Taker:         o.Taker.Hex(),

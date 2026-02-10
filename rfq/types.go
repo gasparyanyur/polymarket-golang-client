@@ -116,7 +116,7 @@ type AcceptRfqPayload struct {
 	RequestID     string `json:"requestId"`
 	QuoteID       string `json:"quoteId"`
 	Owner         string `json:"owner"`
-	Salt          string `json:"salt"`
+	Salt          int64  `json:"salt"`
 	Maker         string `json:"maker"`
 	Signer        string `json:"signer"`
 	Taker         string `json:"taker"`
